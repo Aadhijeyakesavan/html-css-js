@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fetch API CRUD</title>
+</head>
+<body>
+
+    <h2>Student Management</h2>
+
+    <form id="studentForm">
+
+        <label>ID:</label>
+        <input type="number" id="id">
+        <br><br>
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="email">
+        <br><br>
+
+        <button type="button" onclick="saveData()">Save</button>
+
+        <button type="button" onclick="updateData()">Update</button>
+
+        <button type="button" onclick="viewData()">View</button>
+
+    </form>
+
+    <h2>Student Details</h2>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableData">
+        </tbody>
+
+    </table>
+
+    <script>
+
+        let url = "https://jsonplaceholder.typicode.com/users";
+
+        // SAVE - POST
+
+        function saveData() {
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            let student = {
+                name: name,
+                email: email
+            };
+
+            fetch(url, {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(student)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+                alert("Data Saved Successfully!");
+                console.log(data);
+            });
+
+        }
+
+
+        // UPDATE - PUT
+
+        function updateData() {
+
+            let id = document.getElementById("id").value;
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            let student = {
+                name: name,
+                email: email
+            };
+
+            fetch(url + "/" + id, {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(student)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+                alert("Data Updated Successfully!");
+                console.log(data);
+            });
+
+        }
+
+
+        // VIEW - GET
+
+        function viewData() {
+
+            fetch(url)
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                let table = document.getElementById("tableData");
+
+                table.innerHTML = "";
+
+                data.forEach(student => {
+
+                    let row = table.insertRow();
+
+                    row.insertCell(0).textContent = student.id;
+                    row.insertCell(1).textContent = student.name;
+                    row.insertCell(2).textContent = student.email;
+
+                });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

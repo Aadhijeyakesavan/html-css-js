@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Local Storage</title>
+</head>
+<body>
+
+    <h2>Local Storage Example</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <button onclick="saveName()">Save</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        function saveName() {
+
+            let username = document.getElementById("name").value;
+
+            localStorage.setItem("myname", username);
+
+            document.getElementById("result").innerHTML = username;
+
+        }
+
+        let oldName = localStorage.getItem("myname");
+
+        if (oldName != null) {
+            document.getElementById("result").innerHTML = oldName;
+        }
+
+    </script>
+
+</body>
+</html>

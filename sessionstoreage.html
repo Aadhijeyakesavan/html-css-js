@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Storage</title>
+</head>
+<body>
+
+    <h2>Session Storage Counter</h2>
+
+    <h3 id="count">0</h3>
+
+    <button onclick="increase()">Click Me</button>
+
+    <script>
+
+        let number = sessionStorage.getItem("count");
+
+        if (number == null) {
+            number = 0;
+        }
+
+        document.getElementById("count").innerHTML = number;
+
+        function increase() {
+
+            number++;
+
+            sessionStorage.setItem("count", number);
+
+            document.getElementById("count").innerHTML = number;
+
+        }
+
+    </script>
+
+</body>
+</html>
